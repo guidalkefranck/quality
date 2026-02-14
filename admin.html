@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área Administrativa | Serviços Quality</title>
+  <meta name="description" content="Painel administrativo - Mensagens recebidas">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0059a1">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <style>
+    .admin-filtros {
+      background: var(--cinza);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: end;
+    }
+    .admin-filtros .campo {
+      flex: 1;
+      min-width: 200px;
+    }
+    .admin-filtros label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--cinza-escuro);
+      font-size: 0.9rem;
+    }
+    .admin-filtros input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 2px solid #e0e0e0;
+      border-radius: var(--radius);
+      font-size: 1rem;
+    }
+    .admin-filtros input:focus {
+      outline: none;
+      border-color: var(--azul);
+    }
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--azul);
+      color: var(--branco);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .stat-card h4 {
+      color: var(--branco);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .stat-card p {
+      margin: 0;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <header class="topo admin-header">
+    <div class="container flex between align-center">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Serviços Quality">
+      </a>
+      <nav class="menu" id="menu">
+        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <ul>
+          <li><a href="index.html">← Voltar ao site</a></li>
+          <li><a href="contato.html">Ver formulário</a></li>
+          <li><button id="btnAtualizar" class="btn small" style="background: transparent; border: 2px solid white;">🔄 Atualizar</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina-interna">
+    <div class="container">
+      <h1>📬 Mensagens recebidas</h1>
+      <p>Gerencie os contatos recebidos pelo formulário. Clique no botão verde para iniciar uma conversa no WhatsApp com a mensagem pré-definida.</p>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <h4 id="totalContatos">0</h4>
+          <p>Total de mensagens</p>
+        </div>
+        <div class="stat-card" style="background: var(--verde);">
+          <h4 id="contatosHoje">0</h4>
+          <p>Hoje</p>
+        </div>
+      </div>
+
+      <div class="admin-filtros">
+        <div class="campo">
+          <label for="busca">🔍 Buscar</label>
+          <input type="text" id="busca" placeholder="Nome, empresa, telefone...">
+        </div>
+        <div class="campo" style="flex: 0 0 auto;">
+          <button id="btnLimpar" class="btn outline">Limpar filtros</button>
+        </div>
+      </div>
+
+      <section id="listaContatos" class="cards-contatos">
+        <div class="empty-state">
+          <div class="loading" style="width: 40px; height: 40px; border-width: 4px; border-color: var(--azul); border-top-color: transparent;"></div>
+          <p>Carregando mensagens...</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 Serviços Quality – Painel Administrativo</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5553984631909" class="whatsapp-fixo" target="_blank" rel="noopener noreferrer" aria-label="Suporte">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.21c-.17.51-.92 1.21-1.14 1.39-.06.05-.12.08-.15.12-.12.15 0 .39.23.65.16.18.39.42.56.57.26.23.03.54-.13.72l-.74.9c-.15.18-.3.15-.49 0-.18-.15-.77-.58-1.29-1.09-.72-.69-1.2-1.22-1.33-1.55-.03-.06-.03-.15.06-.24.09-.09.18-.21.27-.33.09-.12.12-.21.18-.33.06-.12.03-.24-.03-.33-.06-.09-.51-.88-.69-1.18-.18-.3-.36-.24-.51-.24h-.44c-.15 0-.39.06-.57.3-.18.24-.72.88-.72 2.15s.75 2.49.84 2.64c.09.15 1.47 2.24 3.57 3.15.5.21.89.34 1.19.45.5.18.96.15 1.32.09.42-.06 1.29-.53 1.47-1.05.18-.51.18-.96.12-1.05-.06-.09-.18-.15-.36-.24z"/>
+    </svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
